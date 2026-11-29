@@ -1,0 +1,21 @@
+
+
+Local URL: http://localhost:8501
+
+ Network URL: http://10.64.72.158:8501
+
+code run: python -m streamlit run app.py
+
+এই কোডটি SQLite নামক একটি ডেটাবেস ব্যবহার করছে।
+
+কম্পিউটারে বা সার্ভারে database নামক একটি ফোল্ডার তৈরি করে তার ভেতর store_data.db নামে একটি ফাইল তৈরি করে সব তথ্য জমা রাখছে।
+
+Python
+DB_PATH = os.path.join(db_dir, 'store_data.db')
+conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+
+২. টেবিল (Tables): কোডটি ডেটাবেসের ভেতর দুটি টেবিল তৈরি করেছে:
+tasks: এখানে সব ইস্যু বা কাজের তথ্য জমা থাকে।
+staff: এখানে সাপোর্ট টিমের সদস্যদের নাম জমা থাকে।
+
+৩. ডেটা সেভ করা: আপনি যখন কোনো টাস্ক তৈরি করেন বা আপডেট করেন, তখন কোডটি INSERT INTO বা UPDATE কমান্ড ব্যবহার করে ডেটাবেসে তথ্যগুলো স্থায়ীভাবে সেভ করে রাখে।
